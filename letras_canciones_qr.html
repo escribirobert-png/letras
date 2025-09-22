@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Letras de canciones - QR</title>
+  <style>
+    body{font-family:system-ui,Arial;max-width:800px;margin:2rem auto;padding:1rem;}
+    h1{font-size:1.4rem;margin-bottom:1rem}
+    .song{border:1px solid #ddd;padding:12px;margin:12px 0;border-radius:6px;}
+    .title{font-weight:bold;font-size:1.1rem}
+    .artist{color:#555;font-size:0.9rem}
+    pre{white-space:pre-wrap;background:#f8f8f8;padding:10px;border-radius:6px;margin-top:10px}
+  </style>
+</head>
+<body>
+  <h1>Letras de canciones</h1>
+  <div id="list"></div>
+
+  <template id="songT">
+    <div class="song">
+      <div class="title"></div>
+      <div class="artist"></div>
+      <pre class="lyrics"></pre>
+    </div>
+  </template>
+
+  <script>
+    const songs = [
+      {
+        title: "Canción ejemplo 1",
+        artist: "Artista A",
+        lyrics: "Aquí va la letra completa de la canción ejemplo 1.\nVerso 1...\nCoro..."
+      },
+      {
+        title: "Canción ejemplo 2",
+        artist: "Artista B",
+        lyrics: "Letra de la canción ejemplo 2.\nOtra estrofa..."
+      },
+      {
+        title: "Canción ejemplo 3",
+        artist: "Artista C",
+        lyrics: "Sin letra (instrumental)."
+      }
+    ];
+
+    const list = document.getElementById('list');
+    const tpl = document.getElementById('songT').content;
+
+    songs.forEach(s => {
+      const node = document.importNode(tpl, true);
+      node.querySelector('.title').textContent = s.title;
+      node.querySelector('.artist').textContent = s.artist;
+      node.querySelector('.lyrics').textContent = s.lyrics;
+      list.appendChild(node);
+    });
+  </script>
+</body>
+</html>
